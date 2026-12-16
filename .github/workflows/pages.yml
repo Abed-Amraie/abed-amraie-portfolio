@@ -19,12 +19,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: unzip Abed-Amraie-Portfolio-v9.zip -d source
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
           cache-dependency-path: source/package-lock.json
-      - run: unzip portfolio-source.zip -d source
       - run: npm ci
         working-directory: source
       - run: npm run build
